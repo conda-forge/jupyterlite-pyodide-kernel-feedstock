@@ -2,9 +2,9 @@
 schema_version: 1
 
 context:
-  version: "0.8.7"
-  jupyterlab_min: "4.6.3"
-  jupyterlite_core_min: "0.8.7"
+  version: "0.8.8"
+  jupyterlab_min: "4.6.7"
+  jupyterlite_core_min: "0.8.8"
   jupyterlite_core_max: "0.9.0"
   python_min_lock: "3.12"
   python_check_max: "3.15"
@@ -19,7 +19,7 @@ recipe:
 
 source:
   url: https://files.pythonhosted.org/packages/source/j/jupyterlite-pyodide-kernel/jupyterlite_pyodide_kernel-${{ version }}.tar.gz
-  sha256: b3f596a7452600f62af7bc9530cec49f70106a8e59e59290f4c6e9fb36d0f2f1
+  sha256: ae8170412c804f21fb19b7e9668dba151f1a2f28de69fd60739301020a74e73c
 
 build:
   number: 0
@@ -38,7 +38,7 @@ outputs:
     requirements:
       host:
         - hatchling >=1.28.0
-        - jupyter-builder >=1.2.2,<2
+        - jupyter-builder >=1.3.1,<2
         - pip
         - python ${{ python_min }}.*
       run:
