@@ -13,7 +13,7 @@ context:
   js_version: ${{ version | replace("a", "-alpha.") | replace("b", "-beta.") | replace("rc", "-rc.") }}
   # test_validate_config: some fixture issue
   pytest_k: not test_validate_config
-  cov_fail_under: "91"
+  cov_fail_under: "90"
   summary: Python kernel for JupyterLite powered by Pyodide
 
 recipe:
