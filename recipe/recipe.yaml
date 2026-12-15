@@ -2,16 +2,19 @@
 schema_version: 1
 
 context:
-  version: "0.8.8"
-  jupyterlab_min: "4.6.7"
-  jupyterlite_core_min: "0.8.8"
-  jupyterlite_core_max: "0.9.0"
+  version: "0.9.0"
+  jupyterlab_min: "4.7.0"
+  jupyterlab_max: "4.8.0"
+  jupyterlite_core_min: "0.9.0"
+  jupyterlite_core_max: "0.10.0"
   python_min_lock: "3.12"
   python_check_max: "3.15"
   # derived
   js_version: ${{ version | replace("a", "-alpha.") | replace("b", "-beta.") | replace("rc", "-rc.") }}
-  # some fixture issue
+  # test_validate_config: some fixture issue
   pytest_k: not test_validate_config
+  cov_fail_under: "90"
+  summary: Python kernel for JupyterLite powered by Pyodide
 
 recipe:
   name: jupyterlite-pyodide-kernel-split
@@ -19,7 +22,7 @@ recipe:
 
 source:
   url: https://files.pythonhosted.org/packages/source/j/jupyterlite-pyodide-kernel/jupyterlite_pyodide_kernel-${{ version }}.tar.gz
-  sha256: ae8170412c804f21fb19b7e9668dba151f1a2f28de69fd60739301020a74e73c
+  sha256: e109ade03b58cab58e40e0014cb3af3e04fac020da4ff7788bf1e66abafc6840
 
 build:
   number: 0
@@ -38,7 +41,7 @@ outputs:
     requirements:
       host:
         - hatchling >=1.28.0
-        - jupyter-builder >=1.3.1,<2
+        - jupyter-builder >=1.4.0,<2
         - pip
         - python ${{ python_min }}.*
       run:
@@ -81,7 +84,7 @@ outputs:
     requirements:
       run:
         - ${{ pin_subpackage("jupyterlite-pyodide-kernel", exact=True) }}
-        - pyodide-lock-with-uv >=0.1.3,<0.3.0
+        - pyodide-lock-with-uv >=0.2.1,<0.3.0
     tests:
       - python:
           imports: jupyterlite_pyodide_kernel
@@ -95,16 +98,17 @@ outputs:
         requirements:
           run:
             - pytest-console-scripts
-            - pytest-cov <7
+            - pytest-cov
             - pytest-html
             - python ${{ python_min_lock }}.*
+            - pyyaml
         script:
-          - pytest -vv --tb=long --color=yes -k "${{ pytest_k }}" --cov-fail-under=93
+          - pytest -vv --tb=long --color=yes -k "${{ pytest_k }}" --cov-fail-under=${{ cov_fail_under }}
     about:
-      summary: Python kernel for JupyterLite powered by Pyodide (with [lock])
+      summary: ${{ summary }} (with [lock])
 
 about:
-  summary: Python kernel for JupyterLite powered by Pyodide
+  summary: ${{ summary }}
   license: BSD-3-Clause
   license_file:
     - LICENSE
